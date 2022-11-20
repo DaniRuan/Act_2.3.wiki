@@ -7,7 +7,7 @@ Posteriormente se comparará los resultados de la computadora que se usó previa
 
 ## Configuración del servicio solicitado
 
-Primero se ingresó a la página https://console.cloud.google.com, en esta página me creé una cuenta con el procedimiento típico de ingresar correo, datos personales y método de pago.
+Primero se ingresó a la página https://cloud.google.com, en esta página me creé una cuenta con el procedimiento típico de ingresar correo, datos personales y método de pago.
 
 ![image](https://user-images.githubusercontent.com/93226207/202884936-f07c720c-a8a1-42db-a52a-bb23ec15e994.png)
 
