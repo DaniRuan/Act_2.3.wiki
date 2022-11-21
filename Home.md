@@ -40,6 +40,77 @@ Ya con la terminal en otra ventana, se utiliza el comando "sudo apt-get install 
 
 Después de la instalación de GCC, ya se puede descargar archivos en la sección "subir archivo" para copilarlos, ejecutarlos y obtener los resultados buscados.
 
+## Actividad 1.1 
+
+En esta actividad era programar el calculo de pi con paralelización variando el número de threads.
+
+**Código**
+
+```C
+#include <stdio.h>
+#include <omp.h>
+static long num_pasos=1000000000;
+double paso;
+#define NUM_THREADS 100
+void main(){
+ int i, nthreads;
+ double pi, sum[NUM_THREADS], t1, t2, tiempo;
+ paso=1.0/num_pasos;
+ omp_set_num_threads(NUM_THREADS);
+ t1 = omp_get_wtime();
+#pragma omp parallel
+{
+  int i, id, nthrds;
+  double x;
+  id = omp_get_thread_num();
+  nthrds = omp_get_num_threads();
+  if (id==0) nthreads=nthrds;
+
+  for (i=id, sum[id]=0.0;i<num_pasos;i=i+nthrds){
+    x=(i+0.5)*paso;
+    sum[id]+=4.0/(1.0+x*x);
+  }
+ }
+ for (i=0,pi=0.0;i<nthreads;i++){
+   pi+=sum[i]*paso;
+ }
+   t2=omp_get_wtime();
+   tiempo=t2-t1;
+   printf("pi = (%lf)\n",pi);
+   printf("tomo (%lf) segundos\n", tiempo);
+}
+```
+
+En un principio cuando se ejecutó en mi laptop con un número de pasos=1000000000 y con 4 threads se obtuvo lo siguiente:
+
+![image](https://user-images.githubusercontent.com/93226207/203168525-ef06e086-3e80-49f3-9ca0-35c7226c933e.png)
+
+Cuando se ejecutó en la maquina virtual con la misma cantidad de threads y pasos, disminuyó el tiempo.
+
+![image](https://user-images.githubusercontent.com/93226207/203168075-db563800-6944-46d9-a25b-02ed6f43c586.png)
+
+Con 20 threads en mi equipo:
+
+![image](https://user-images.githubusercontent.com/93226207/203170664-3ddd4685-c0e5-44f9-8a8a-cb9fbe561197.png)
+
+Con 20 threads en la máquina virtual:
+
+![image](https://user-images.githubusercontent.com/93226207/203170635-ad127fb6-badc-44fc-8f85-710a6ba68a3a.png)
+
+Con 100 threads en mi equipo:
+
+![image](https://user-images.githubusercontent.com/93226207/203171766-df5b3688-385b-47e1-b2e3-bc13b3d65814.png)
+
+
+Con 100 threads en la máquina virtual:
+
+![image](https://user-images.githubusercontent.com/93226207/203171609-f1088809-326d-4dca-907e-5dcdb00f43b9.png)
+
+Como se puede ver en la laptop entre más se incrementaba el número de threads el cambio en el tiempo es más notorio y con la máquina virtual entre más threads disminuye pero con muy poca diferencia.
+
+
+
+
 
 
 
