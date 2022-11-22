@@ -112,14 +112,80 @@ Como se puede ver en la laptop entre más se incrementaba el número de threads 
 
 En esta actividad se usa paralelización a nivel de tareas en C para determinar el número óptimo de puntos a calcular para la solución numérica de ecuaciones diferenciales de primer orden en un rango determinado creando archivos txt.
 
-Ecuación 1: 𝑦′ = 1 + 𝑡^2 − 𝑦 
-En máquina virtual
+Para la ecuación 1: 𝑦′ = 1 + 𝑡^2 − 𝑦 
+
+Con 
+
+Thread 1: 80
+
+Thread 2: 85
+
+Thread 3: 82
+
+Thread 4: 83
+
+Thread 5: 84
+
+Thread 6: 86
+
+En máquina virtual dio como resultado lo siguiente:
+
+![image](https://user-images.githubusercontent.com/93226207/203195929-8e477f4b-758c-4f88-b7e7-7cd01acd6185.png)
+
+Con 
+
+Thread 1: 100
+
+Thread 2: 200
+
+Thread 3: 400
+
+Thread 4: 800
+
+Thread 5: 1600
+
+Thread 6: 3200
+
+En máquina virtual dio como resultado lo siguiente:
 
 ![image](https://user-images.githubusercontent.com/93226207/203173813-878d6107-cd46-4206-81eb-dd6911b7c63c.png)
 
 
-Ecuación 2: 𝑦′ = 4 − 𝑡^2 + 𝑦 
-En máquina virtual
+Para la ecuación 2: 𝑦′ = 4 − 𝑡^2 + 𝑦
+
+Con 
+
+Thread 1: 20000
+
+Thread 2: 20005
+
+Thread 3: 20002
+
+Thread 4: 20003
+
+Thread 5: 20004
+
+Thread 6: 20006
+
+En máquina virtual dio como resultado lo siguiente:
+
+![image](https://user-images.githubusercontent.com/93226207/203196075-756e833b-1696-4452-98c0-c7e8d3324f61.png)
+
+Con 
+
+Thread 1: 80
+
+Thread 2: 85
+
+Thread 3: 82
+
+Thread 4: 83
+
+Thread 5: 84
+
+Thread 6: 86
+
+En máquina virtual dio como resultado lo siguiente:*-
 
 ![image](https://user-images.githubusercontent.com/93226207/203173934-af7b308f-9fc9-423c-a8fd-44b1a6ed0fb8.png)
 
