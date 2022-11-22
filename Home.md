@@ -129,6 +129,11 @@ Debido al espacio, se importó a la maquina virtual únicamente 2 imágenes bmp 
 
 ![image](https://user-images.githubusercontent.com/93226207/203174681-78de419d-e683-4fa1-b897-39769d3fadb3.png)
 
+Después de ejecutar el código en la máquina virtual, se puede ver tanto el tiempo que requirió con los 3 threads y con el comando "ls" se verifica que se crearon los archivos dentro de la carpeta (img_rot#.bmp).
+
+![image](https://user-images.githubusercontent.com/93226207/203190497-3e1ca355-2288-4eb7-a4cc-6c14f67c165d.png)
+
+
 
 
 
