@@ -208,6 +208,13 @@ Se importó a la maquina virtual una sola imagen igual por cuestiones de experim
 
 ![image](https://user-images.githubusercontent.com/93226207/203202579-4b22352e-ed6c-4ac4-b4ee-d7a44d54fe45.png)
 
+Cuando se ejecuta y copila se puede observar el tiempo que demoró y con "ls" se puede consultar el archivo.bmp creado en la carpeta.
+
+![image](https://user-images.githubusercontent.com/93226207/203214493-a90a0d16-bb19-4dc0-97ca-79b1c9cf033f.png)
+
+
+Esta actividad fue la última en realizarse con paralelización, se aprecia que tarda 5 minutos en "blurear" la imagen, lo cual sigue siendo un mejor tiempo en la maquina virtual que en mi equipo. Para esta cuarta actividad lo único que puede considerarse como mejora, es que, con un mayor periodo de tiempo para su desarrollo, lograr programar un código más eficiente. 
+
 
 ### Conclusión
 
