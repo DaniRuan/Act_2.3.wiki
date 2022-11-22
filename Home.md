@@ -108,6 +108,20 @@ Con 100 threads en la máquina virtual:
 
 Como se puede ver en la laptop entre más se incrementaba el número de threads el cambio en el tiempo es más notorio y con la máquina virtual entre más threads disminuye pero con muy poca diferencia.
 
+Este es el resultado de la graficación del número de threads vs los segundos que le
+toma ejecutarse el programa en mi computadora.
+
+![image](https://user-images.githubusercontent.com/93226207/203219035-a57cb0ed-4f13-42d7-99b8-94e714fc6996.png)
+
+Con mayor número de threads, el tiempo de ejecución disminuye.
+
+Este es el resultado de la graficación del número de threads vs los segundos que le toma ejecutarse el programa en la máquina virtual.
+
+![image](https://user-images.githubusercontent.com/93226207/203219739-201c6e1a-7c03-48c6-86d0-49222f4ee845.png)
+
+Como se puede ver, es menos notorio el cambio en el tiempo y está más cerca de mantenerse constante con diferentes número de threads, pero de igual manera, con mayor número de threads, el tiempo de ejecución disminuye muy sutilmente.
+
+
 ## Actividad 1.2
 
 En esta actividad se usa paralelización a nivel de tareas en C para determinar el número óptimo de puntos a calcular para la solución numérica de ecuaciones diferenciales de primer orden en un rango determinado creando archivos txt.
@@ -216,6 +230,7 @@ Cuando se ejecuta y copila se puede observar el tiempo que demoró y con "ls" se
 
 Esta actividad fue la última en realizarse con paralelización, se aprecia que tarda 4 minutos en "blurear" la imagen, lo cual sigue siendo un mejor tiempo en la maquina virtual que en mi equipo. Para esta cuarta actividad lo único que puede considerarse como mejora, es que, con un mayor periodo de tiempo para su desarrollo, lograr programar un código más eficiente. 
 
+Todos los códigos se anexan en la sección <>Code con un ligero cambio en el nombre para una mejor identificación de cual es cual, también se incluyen las dos imágenes que se usaron de prueba en la máquina virtual para las dos últimas actividades. 
 
 ### Conclusión
 
