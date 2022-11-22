@@ -108,6 +108,27 @@ Con 100 threads en la máquina virtual:
 
 Como se puede ver en la laptop entre más se incrementaba el número de threads el cambio en el tiempo es más notorio y con la máquina virtual entre más threads disminuye pero con muy poca diferencia.
 
+## Actividad 1.2
+
+En esta actividad se usa paralelización a nivel de tareas en C para determinar el número óptimo de puntos a calcular para la solución numérica de ecuaciones diferenciales de primer orden en un rango determinado creando archivos txt.
+
+Ecuación 1: 𝑦′ = 1 + 𝑡^2 − 𝑦 
+En máquina virtual
+
+![image](https://user-images.githubusercontent.com/93226207/203173813-878d6107-cd46-4206-81eb-dd6911b7c63c.png)
+
+
+Ecuación 2: 𝑦′ = 4 − 𝑡^2 + 𝑦 
+En máquina virtual
+
+![image](https://user-images.githubusercontent.com/93226207/203173934-af7b308f-9fc9-423c-a8fd-44b1a6ed0fb8.png)
+
+## Actividad 2.1
+
+Debido al espacio, se importó a la maquina virtual únicamente 2 imágenes bmp de 2000x2000 para hacer la prueba
+
+![image](https://user-images.githubusercontent.com/93226207/203174681-78de419d-e683-4fa1-b897-39769d3fadb3.png)
+
 
 
 
