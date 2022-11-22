@@ -148,8 +148,7 @@ Thread 6: 3200
 
 En máquina virtual dio como resultado lo siguiente:
 
-![image](https://user-images.githubusercontent.com/93226207/203173813-878d6107-cd46-4206-81eb-dd6911b7c63c.png)
-
+![image](https://user-images.githubusercontent.com/93226207/203197900-ed0cbd00-cc45-4784-8315-d6c220748d4c.png)
 
 Para la ecuación 2: 𝑦′ = 4 − 𝑡^2 + 𝑦
 
@@ -173,21 +172,21 @@ En máquina virtual dio como resultado lo siguiente:
 
 Con 
 
-Thread 1: 80
+Thread 1: 10000
 
-Thread 2: 85
+Thread 2: 10500
 
-Thread 3: 82
+Thread 3: 10200
 
-Thread 4: 83
+Thread 4: 10300
 
-Thread 5: 84
+Thread 5: 10400
 
-Thread 6: 86
+Thread 6: 10600
 
 En máquina virtual dio como resultado lo siguiente:*-
 
-![image](https://user-images.githubusercontent.com/93226207/203173934-af7b308f-9fc9-423c-a8fd-44b1a6ed0fb8.png)
+![image](https://user-images.githubusercontent.com/93226207/203198042-f3ffb280-8d88-428e-9bb1-9feeeef16e6d.png)
 
 ## Actividad 2.1
 
