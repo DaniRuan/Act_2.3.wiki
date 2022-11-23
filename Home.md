@@ -224,6 +224,8 @@ Y en máquina virtual dio como resultado lo siguiente:
 
 ![image](https://user-images.githubusercontent.com/93226207/203198042-f3ffb280-8d88-428e-9bb1-9feeeef16e6d.png)
 
+para esta actividad se consideraba que en la computadora se tienen otras aplicaciones abiertas y en segundo plano que puede llegar a afectar el tiempo de ejecución, pero con la maquina virtual esto se descarta, sólo se esta ejecutando el programa y por eso el tiempo disminuye.
+
 ## Actividad 2.1
 
 Debido al espacio, se importó a la maquina virtual únicamente 2 imágenes bmp de 2000x2000 para hacer la prueba
