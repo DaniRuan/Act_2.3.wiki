@@ -306,15 +306,109 @@ Para esta actividad se consideraba que en la computadora se tienen otras aplicac
 
 ## Actividad 2.1
 
+Este tercera actividad desarrolla un programa en C que usa OpenMP y realiza el efecto espejo con imágenes de 2000 pixeles por lado, en la cual se define la repartición de tareas entre los threads.
+
+El uso de Threads ayudó emplear el paralelismo de tareas en un fuerte modelo de hardware acoplado, lo cual permitió la interacción entre tareas en paralelo (simultáneo), en este caso se trató de la rotación y el cambio de color de las imágenes bmp.
+
+La cantidad de threads se fue probando para obtener la mejor nitidez de las imágenes, si se definía un mayor número de threads se empezaba a distorsionar la ilustración, pero con **3 threads** fue la cantidad ideal, ya que se realizaba correctamente la paralelización y se apreciaba mejor la imagen.
+
+**Código:**
+
+```C
+#include <stdio.h>
+#include <stdlib.h>
+#include <omp.h>
+#define quantity 3 //NUM_THREADS
+
+
+
+void rotated_img(){
+  double t1, t2, tiempo;
+  t1 = omp_get_wtime();
+  char frst[16];
+  snprintf(frst, 16, "bmp%i.bmp", omp_get_thread_num()+2); //archivo de entrada
+  char scnd[16];
+  snprintf(scnd, 16, "img_rot%i.bmp", omp_get_thread_num()+2); //archivo de salida
+
+  long ancho, alto;
+  unsigned char r, g, b;
+  unsigned char* ptr;
+
+  FILE *fptr_h; fptr_h=fopen(frst,"rb");
+  FILE *fptr_w; fptr_w=fopen(scnd,"wb");
+
+  unsigned char xx[54];
+  int cuenta = 0;
+  for(int i=0; i<54; i++) {
+    xx[i] = fgetc(fptr_h);
+    fputc(xx[i], fptr_w);   //se crea nueva imagen (head)
+  }
+
+  ancho = (long)xx[20]*65536+(long)xx[19]*256+(long)xx[18];
+  alto = (long)xx[24]*65536+(long)xx[23]*256+(long)xx[22];
+
+  ptr = (unsigned char*)malloc(alto*ancho*3* sizeof(unsigned char));
+
+  while(!feof(fptr_h)){
+    b = fgetc(fptr_h);
+    g = fgetc(fptr_h);
+    r = fgetc(fptr_h);
+
+    unsigned char pixel = 0.21*r+0.72*g+0.07*b;
+
+    ptr[cuenta] = pixel; //b
+    ptr[cuenta+1] = pixel; //g
+    ptr[cuenta+2] = pixel; //r
+
+    cuenta +=3;
+
+  }
+
+  for(int i=0; i<alto-1; i++){
+    for(int j=(ancho*3); j>2; j-=3){ //pixeles
+      fputc(ptr[(ancho*i*3)+j+1+162], fptr_w);
+      fputc(ptr[(ancho*i*3)+j+2+162], fptr_w);
+      fputc(ptr[(ancho*i*3)+j+3+162], fptr_w);
+    }
+  }
+
+
+  fclose(fptr_h);
+  fclose(fptr_w);
+
+   t2=omp_get_wtime();
+   tiempo=t2-t1;
+   printf("tomo (%lf) segundos\n", tiempo);
+
+}
+
+int main(){
+  #pragma omp parallel
+  omp_set_num_threads(quantity);
+    rotated_img(); //se llama a la función
+}
+
+``` 
+
+**Ejecución en la máquina virtual**
+
 Debido al espacio, se importó a la maquina virtual únicamente 2 imágenes bmp de 2000x2000 para hacer la prueba
 
 ![image](https://user-images.githubusercontent.com/93226207/203174681-78de419d-e683-4fa1-b897-39769d3fadb3.png)
 
-Después de ejecutar el código en la máquina virtual, se puede ver tanto el tiempo que requirió con los 3 threads y con el comando "ls" se verifica que se crearon los archivos dentro de la carpeta (img_rot#.bmp).
+Después de ejecutar el código en la máquina virtual, se puede ver tanto el tiempo que requirió con la cantidad ideal de threads (tres) y con el comando "ls" se verifica que se crearon los archivos dentro de la carpeta (img_rot#.bmp).
 
 ![image](https://user-images.githubusercontent.com/93226207/203190497-3e1ca355-2288-4eb7-a4cc-6c14f67c165d.png)
 
-Una vez más, el tiempo es menor y óptimo en la máquina virtual.
+**Ejecución en mi computadora**
+
+Para poderse comparar el tiempo con la máquina virtual (M.V.), también se probó con dos imágenes, de esta manera haría el mismo trabajo que la M.V.
+
+![image](https://user-images.githubusercontent.com/93226207/203597604-b547bc7a-b4df-4fc5-91b6-055e439a3766.png)
+
+![image](https://user-images.githubusercontent.com/93226207/203598406-802bd2ce-dfaa-4c3b-810c-1d958bae811f.png)
+
+Una vez más, el tiempo es menor y óptimo en la máquina virtual al procesar dos imágenes 2000x2000.
 
 ## Actividad 2.2
 
