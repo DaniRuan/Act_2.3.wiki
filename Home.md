@@ -126,7 +126,85 @@ Como se puede ver, es menos notorio el cambio en el tiempo y está más cerca de
 
 En esta actividad se usa paralelización a nivel de tareas en C para determinar el número óptimo de puntos a calcular para la solución numérica de ecuaciones diferenciales de primer orden en un rango determinado creando archivos txt.
 
-Primero se hicieron varias pruebas en mi equipo para ambas ecuaciones:
+**Código:**
+```C
+#include <stdio.h>
+#include <omp.h>
+#include <math.h>
+#define NUM_THREADS 6
+
+   FILE *fptr;
+   FILE *fptr1;
+   FILE *fptr2;
+   FILE *fptr3;
+   FILE *fptr4;
+   FILE *fptr5;
+   void iteracion(int N,FILE *fptr);
+   int N;
+
+
+int main()
+{  omp_set_num_threads(NUM_THREADS);
+  //double t[N][NUM_THREADS],w[N][NUM_THREADS];
+  double t1;
+  double t2;
+  double tiempo;
+
+   fptr=fopen("Euler_n_0.txt","w");
+   fptr1=fopen("Euler_n_1.txt","w");
+   fptr2=fopen("Euler_n_2.txt","w");
+   fptr3=fopen("Euler_n_3.txt","w");
+   fptr4=fopen("Euler_n_4.txt","w");
+   fptr5=fopen("Euler_n_5.txt","w");
+t1 = omp_get_wtime();
+   #pragma omp parallel
+{
+     #pragma omp sections
+    {
+       #pragma omp section
+         iteracion(100,fptr);//20//2000900
+       #pragma omp section
+         iteracion(200,fptr1);//200//2000400
+       #pragma omp section
+         iteracion(400,fptr2);//2000//2000700
+       #pragma omp section
+         iteracion(800,fptr3);//20000//2000800
+       #pragma omp section
+         iteracion(1600,fptr4);//200000//2000500
+       #pragma omp section
+         iteracion(3200,fptr5);//2000000//2000100
+   }
+}
+
+t2=omp_get_wtime();
+tiempo=t2-t1;
+printf("tomo (%lf) segundos\n", tiempo);
+   fclose(fptr);
+   fclose(fptr1);
+   fclose(fptr2);
+   fclose(fptr3);
+   fclose(fptr4);
+   fclose(fptr5);
+   return (0);}
+void iteracion(int N, FILE *fptr)
+{
+      double h;
+      double t[N][NUM_THREADS],w[N][NUM_THREADS];
+      int i;
+      double w0=0.5,a=0,b=2;
+      h=(b-a)/N;
+      w[0][omp_get_thread_num()] = w0;
+      t[0][omp_get_thread_num()] = a;
+      for(i = 1;i<N;i++){
+          t[i][omp_get_thread_num()]=a+(h*i);
+	  //y'=1+t^2-y
+          w[i][omp_get_thread_num()]=w[i-1][omp_get_thread_num()]+h*(1+t[i-1][omp_get_thread_num()]*t[i-1][omp_get_thread_num()]-w[i-1][omp_get_thread_num()]);
+              fprintf(fptr, "%f\t %f\n", t[i][omp_get_thread_num()], w[i][omp_get_thread_num()]);
+          }
+ }
+
+```
+Primero se hicieron varias pruebas en mi equipo para ambas ecuaciones dando diferentes tiempos:
 
 ![image](https://user-images.githubusercontent.com/93226207/203445464-772bb982-3d5f-42e7-9201-30c466c95bdb.png)
 
@@ -151,7 +229,7 @@ Al ejecutarlo en mi computadora dio el siguiente tiempo:
 
 ![image](https://user-images.githubusercontent.com/93226207/203444806-5146e49e-6707-4d3c-96c9-c7376b300a8b.png)
 
-Y en máquina virtual dio como resultado lo siguiente:
+Y en la máquina virtual dio como resultado lo siguiente:
 
 ![image](https://user-images.githubusercontent.com/93226207/203195929-8e477f4b-758c-4f88-b7e7-7cd01acd6185.png)
 
@@ -174,7 +252,7 @@ Al ejecutarlo en mi computadora dio el siguiente tiempo:
 
 ![image](https://user-images.githubusercontent.com/93226207/203445024-1e8d4d39-db81-49e9-933c-84a1df4c8a27.png)
 
-Y en máquina virtual dio como resultado lo siguiente:
+Y en la máquina virtual dio como resultado lo siguiente:
 
 ![image](https://user-images.githubusercontent.com/93226207/203197900-ed0cbd00-cc45-4784-8315-d6c220748d4c.png)
 
@@ -220,11 +298,11 @@ Al ejecutarlo en mi computadora dio el siguiente tiempo:
 
 ![image](https://user-images.githubusercontent.com/93226207/203445273-72e1e9cc-e0af-4535-879d-b8b3d342760e.png)
 
-Y en máquina virtual dio como resultado lo siguiente:
+Y en la máquina virtual dio como resultado lo siguiente:
 
 ![image](https://user-images.githubusercontent.com/93226207/203198042-f3ffb280-8d88-428e-9bb1-9feeeef16e6d.png)
 
-para esta actividad se consideraba que en la computadora se tienen otras aplicaciones abiertas y en segundo plano que puede llegar a afectar el tiempo de ejecución, pero con la maquina virtual esto se descarta, sólo se esta ejecutando el programa y por eso el tiempo disminuye.
+Para esta actividad se consideraba que en la computadora se tienen otras aplicaciones abiertas y en segundo plano que puede llegar a afectar el tiempo de ejecución, pero con la maquina virtual esto se descarta, sólo se está ejecutando el programa y por eso el tiempo disminuye.
 
 ## Actividad 2.1
 
