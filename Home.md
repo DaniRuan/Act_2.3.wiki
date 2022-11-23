@@ -557,7 +557,7 @@ En mi equipo resultó ser un programa que requería bastante tiempo
 
 ![image](https://user-images.githubusercontent.com/93226207/203629280-723a8389-cb21-443b-bd73-939ec353f778.png)
 
-Para la maquina virtual se importó una sola imagen igual por cuestiones de experimentación y espacio.
+Ahora, para la maquina virtual se importó una sola imagen igual por cuestiones de experimentación y espacio.
 
 ![image](https://user-images.githubusercontent.com/93226207/203202579-4b22352e-ed6c-4ac4-b4ee-d7a44d54fe45.png)
 
@@ -567,7 +567,7 @@ Cuando se ejecuta y copila se puede observar el tiempo que demoró y con "ls" se
 
 ![image](https://user-images.githubusercontent.com/93226207/203215242-a3e1630b-35aa-4138-97c3-5b33df67fbb9.png)
 
-Esta actividad fue la última en realizarse con paralelización, se aprecia que tarda 4 minutos en "blurear" la imagen, lo cual sigue siendo un mejor tiempo en la maquina virtual que en mi equipo. Para esta cuarta actividad lo único que puede considerarse como mejora, es que, con un mayor periodo de tiempo para su desarrollo, lograr programar un código más eficiente. 
+Esta actividad fue la última en realizarse con paralelización, se aprecia que tarda 4 minutos en "blurear" la imagen, lo cual sigue siendo un mejor tiempo en la maquina virtual que en mi equipo. Para esta cuarta actividad lo único que puede considerarse como mejora, es que con un mayor periodo de tiempo para su desarrollo, lograr programar un código más eficiente. 
 
 Todos los códigos se anexan en la sección <>Code con un ligero cambio en el nombre para una mejor identificación de cual es cual, también se incluyen las dos imágenes que se usaron de prueba en la máquina virtual para las dos últimas actividades. 
 
