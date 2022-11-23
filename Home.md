@@ -408,13 +408,21 @@ Para poderse comparar el tiempo con la máquina virtual (M.V.), también se prob
 
 ![image](https://user-images.githubusercontent.com/93226207/203597604-b547bc7a-b4df-4fc5-91b6-055e439a3766.png)
 
-![image](https://user-images.githubusercontent.com/93226207/203598406-802bd2ce-dfaa-4c3b-810c-1d958bae811f.png)
+![image](https://user-images.githubusercontent.com/93226207/203600630-b3b73e7c-0e6c-49a5-8a1a-f5e47f2c70e5.png)
+
+![image](https://user-images.githubusercontent.com/93226207/203600703-6d22d469-8e69-4787-ae42-ba536201f38e.png)
 
 Una vez más, el tiempo es menor y óptimo en la máquina virtual al procesar dos imágenes 2000x2000.
 
 ## Actividad 2.2
 
-En la actividad 2.2, se usaron imágenes para realizar el efecto de desenfoque. En el programa se paraleliza la tarea.
+En esta última actividad, se usaron imágenes para realizar el efecto de desenfoque, en el programa se paraleliza la tarea y poder obtener el tiempo de ejecución.
+
+**Código:**
+
+```C
+
+```
 
 Se importó a la maquina virtual una sola imagen igual por cuestiones de experimentación y espacio.
 
@@ -432,7 +440,9 @@ Todos los códigos se anexan en la sección <>Code con un ligero cambio en el no
 
 ### Conclusión
 
-Esta actividad integradora de los conocimientos adquiridos a lo largo del módulo, me permitió descubrir los beneficios que tiene utilizar un servicio de cómputo en la nube, además de probar las ventajas que tiene el sistema operativo Linux al ejecutar los programas. El integrar todas las actividades del módulo en este reporte, me hizo recordar las características y la importancia de la paralelización de tareas a nivel de C. Considero que se logró el objetivo de esta última actividad, el cual fue probar un servicio en la nube, comparar los resultados y verificar el funcionamiento que se propone al emplear esta herramienta online. Un servicio de computo en la nube siempre será más eficiente que un equipo personal, ya que no tiene tarjeta de audio, aplicaciones en segundo plano, tarjeta de red y muchos otros componentes que una laptop suele tener. Por lo tanto es mejor usar un servicio en la nube porque únicamente se va a enfocar en la tarea que se le otorgó a la máquina virtual nada más, que en este caso fue ejecutar los programas.
+Esta actividad integradora de los conocimientos adquiridos a lo largo del módulo, me permitió descubrir los beneficios que tiene utilizar un servicio de cómputo en la nube, además de probar las ventajas que tiene el sistema operativo Linux al ejecutar los programas. El integrar todas las actividades del módulo en este reporte, me hizo recordar las características y la importancia de la paralelización de tareas a nivel de C. 
+
+Considero que se logró el objetivo de esta última actividad, el cual fue probar un servicio en la nube, comparar los resultados y verificar el funcionamiento que se propone al emplear esta herramienta online. Un servicio de computo en la nube siempre será más eficiente que un equipo personal, ya que no tiene tarjeta de audio, aplicaciones en segundo plano, tarjeta de red y muchos otros componentes que una laptop suele tener. Por lo tanto es mejor usar un servicio en la nube porque únicamente se va a enfocar en la tarea que se le otorgó a la máquina virtual nada más, que en este caso fue ejecutar los programas.
 
 
 
