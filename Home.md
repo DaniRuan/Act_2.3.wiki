@@ -553,6 +553,10 @@ int main()
 ```
 En mi equipo resultó ser un programa que requería bastante tiempo
 
+![image](https://user-images.githubusercontent.com/93226207/203630272-c145dfea-ae61-4672-8b6d-af695490da2e.png)
+
+![image](https://user-images.githubusercontent.com/93226207/203629280-723a8389-cb21-443b-bd73-939ec353f778.png)
+
 Para la maquina virtual se importó una sola imagen igual por cuestiones de experimentación y espacio.
 
 ![image](https://user-images.githubusercontent.com/93226207/203202579-4b22352e-ed6c-4ac4-b4ee-d7a44d54fe45.png)
