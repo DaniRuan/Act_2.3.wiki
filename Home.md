@@ -126,6 +126,11 @@ Como se puede ver, es menos notorio el cambio en el tiempo y está más cerca de
 
 En esta actividad se usa paralelización a nivel de tareas en C para determinar el número óptimo de puntos a calcular para la solución numérica de ecuaciones diferenciales de primer orden en un rango determinado creando archivos txt.
 
+Primero se hicieron varias pruebas en mi equipo para ambas ecuaciones:
+
+![image](https://user-images.githubusercontent.com/93226207/203445464-772bb982-3d5f-42e7-9201-30c466c95bdb.png)
+
+
 Para la ecuación 1: 𝑦′ = 1 + 𝑡^2 − 𝑦 
 
 Con 
@@ -142,9 +147,14 @@ Thread 5: 84
 
 Thread 6: 86
 
-En máquina virtual dio como resultado lo siguiente:
+Al ejecutarlo en mi computadora dio el siguiente tiempo:
+
+![image](https://user-images.githubusercontent.com/93226207/203444806-5146e49e-6707-4d3c-96c9-c7376b300a8b.png)
+
+Y en máquina virtual dio como resultado lo siguiente:
 
 ![image](https://user-images.githubusercontent.com/93226207/203195929-8e477f4b-758c-4f88-b7e7-7cd01acd6185.png)
+
 
 Con 
 
@@ -160,7 +170,11 @@ Thread 5: 1600
 
 Thread 6: 3200
 
-En máquina virtual dio como resultado lo siguiente:
+Al ejecutarlo en mi computadora dio el siguiente tiempo:
+
+![image](https://user-images.githubusercontent.com/93226207/203445024-1e8d4d39-db81-49e9-933c-84a1df4c8a27.png)
+
+Y en máquina virtual dio como resultado lo siguiente:
 
 ![image](https://user-images.githubusercontent.com/93226207/203197900-ed0cbd00-cc45-4784-8315-d6c220748d4c.png)
 
@@ -180,7 +194,11 @@ Thread 5: 20004
 
 Thread 6: 20006
 
-En máquina virtual dio como resultado lo siguiente:
+Al ejecutarlo en mi computadora dio el siguiente tiempo:
+
+![image](https://user-images.githubusercontent.com/93226207/203445120-c7d6929c-7a03-4208-8ba7-7ac976a8d585.png)
+
+Y en la máquina virtual dio como resultado lo siguiente:
 
 ![image](https://user-images.githubusercontent.com/93226207/203196075-756e833b-1696-4452-98c0-c7e8d3324f61.png)
 
@@ -198,7 +216,11 @@ Thread 5: 10400
 
 Thread 6: 10600
 
-En máquina virtual dio como resultado lo siguiente:*-
+Al ejecutarlo en mi computadora dio el siguiente tiempo:
+
+![image](https://user-images.githubusercontent.com/93226207/203445273-72e1e9cc-e0af-4535-879d-b8b3d342760e.png)
+
+Y en máquina virtual dio como resultado lo siguiente:
 
 ![image](https://user-images.githubusercontent.com/93226207/203198042-f3ffb280-8d88-428e-9bb1-9feeeef16e6d.png)
 
